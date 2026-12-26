@@ -199,4 +199,10 @@ byId('volume').oninput = () => {
 syncSound();
 show('menu');
 </script>
+<script>
+/* CK My Apps: install and offline support for this game only. */
+if (("serviceWorker" in navigator) && /^(https?):$/.test(location.protocol)) {
+  navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(() => {});
+}
+</script>
 </html>
